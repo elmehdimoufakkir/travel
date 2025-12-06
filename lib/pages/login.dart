@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
 import 'dart:ui';
+import 'package:flutter/material.dart';
 import 'package:travel/pages/signup.dart';
 import 'package:travel/pages/home.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:travel/pages/services/dadabase.dart';
-import 'package:travel/pages/services/shared.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -15,29 +14,32 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  String email = "", password = "", myname = "", myid = "", myimage = "";
+  String email = "", password = "";
+  String myname = "", myid = "", myimage = "";
 
-  TextEditingController passwordcontroller = TextEditingController();
-  TextEditingController mailcontroller = TextEditingController();
+  final TextEditingController passwordcontroller = TextEditingController();
+  final TextEditingController mailcontroller = TextEditingController();
 
-  // ⚠️ messages d’erreur pour les champs
+  // messages d’erreur pour les champs
   String? emailError;
   String? passwordError;
 
   // ---------------------- LOGIN FUNCTION ----------------------
-  userLogin() async {
+  Future<void> userLogin() async {
     try {
-      // on reset les erreurs avant de tester
+      // reset des erreurs
       setState(() {
         emailError = null;
         passwordError = null;
       });
 
+      // 1) Auth Firebase
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
 
+      // 2) Récupérer les infos user dans Firestore
       QuerySnapshot querySnapshot =
           await DatabaseMethode().getUserByEmail(email);
 
@@ -52,12 +54,21 @@ class _LoginPageState extends State<LoginPage> {
       myname = "${querySnapshot.docs[0]["Name"]}";
       myimage = "${querySnapshot.docs[0]["Image"]}";
 
+      // 3) Navigation vers Home (après async → vérifier mounted)
+      if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => Home()),
+        MaterialPageRoute(
+          builder: (_) => Home(
+            userName: myname,                 // 👈 Nom récupéré
+            userEmail: email,                 // 👈 Email saisi
+            // userImage: myimage,            // (optionnel si tu l’utilises dans Home)
+          ),
+        ),
       );
     } on FirebaseAuthException catch (e) {
-      // on gère les codes d’erreur Firebase
+      // gestion des erreurs Firebase
       if (e.code == "user-not-found") {
         setState(() {
           emailError = "Utilisateur introuvable";
@@ -69,7 +80,7 @@ class _LoginPageState extends State<LoginPage> {
           emailError = null;
         });
       } else {
-        // autre erreur → tu peux garder un SnackBar si tu veux
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Erreur : ${e.message}")),
         );
@@ -87,7 +98,6 @@ class _LoginPageState extends State<LoginPage> {
           Positioned.fill(
             child: Image.asset('images/login.png', fit: BoxFit.cover),
           ),
-
           Padding(
             padding: const EdgeInsets.only(bottom: 320),
             child: Center(
@@ -96,12 +106,13 @@ class _LoginPageState extends State<LoginPage> {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
                   child: Container(
-                    margin: EdgeInsets.all(20),
-                    padding: EdgeInsets.all(20),
+                    margin: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.white.withOpacity(0.3)),
+                      border:
+                          Border.all(color: Colors.white.withOpacity(0.3)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -111,50 +122,50 @@ class _LoginPageState extends State<LoginPage> {
                         TextField(
                           controller: mailcontroller,
                           decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.email),
+                            prefixIcon: const Icon(Icons.email),
                             hintText: 'Entrez votre email',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
-                            errorText: emailError, // 👈 message d’erreur
+                            errorText: emailError,
                           ),
                         ),
-
-                        SizedBox(height: 16),
+                        const SizedBox(height: 16),
 
                         // ---------- PASSWORD ----------
                         TextField(
                           controller: passwordcontroller,
                           obscureText: true,
                           decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.password),
+                            prefixIcon: const Icon(Icons.password),
                             hintText: 'Entrez votre password',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
-                            errorText: passwordError, // 👈 message d’erreur
+                            errorText: passwordError,
                           ),
                         ),
+                        const SizedBox(height: 16),
 
-                        SizedBox(height: 16),
-
+                        // ---------- BOUTON LOGIN ----------
                         ElevatedButton(
                           onPressed: () {
-                            if (mailcontroller.text != "" &&
-                                passwordcontroller.text != "") {
+                            if (mailcontroller.text.isNotEmpty &&
+                                passwordcontroller.text.isNotEmpty) {
                               setState(() {
                                 email = mailcontroller.text.trim();
-                                password = passwordcontroller.text.trim();
-                                // on enlève les anciens messages
+                                password =
+                                    passwordcontroller.text.trim();
                                 emailError = null;
                                 passwordError = null;
                               });
 
-                              userLogin(); // LOGIN FIREBASE
+                              userLogin();
                             } else {
                               setState(() {
                                 if (mailcontroller.text.isEmpty) {
-                                  emailError = "Veuillez saisir votre email";
+                                  emailError =
+                                      "Veuillez saisir votre email";
                                 }
                                 if (passwordcontroller.text.isEmpty) {
                                   passwordError =
@@ -163,15 +174,16 @@ class _LoginPageState extends State<LoginPage> {
                               });
                             }
                           },
-                          child: Text(
-                            'Log in ',
+                          child: const Text(
+                            'Log in',
                             style: TextStyle(fontSize: 20.0),
                           ),
                         ),
 
-                        SizedBox(height: 8.0),
-                        Center(child: Text('already have an account?')),
-                        SizedBox(height: 8.0),
+                        const SizedBox(height: 8.0),
+                        const Center(
+                            child: Text('Already have an account?')),
+                        const SizedBox(height: 8.0),
 
                         TextButton(
                           onPressed: () {
@@ -182,7 +194,7 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             );
                           },
-                          child: Text("Sing Up"),
+                          child: const Text("Sign Up"),
                         ),
                       ],
                     ),

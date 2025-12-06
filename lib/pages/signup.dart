@@ -52,10 +52,16 @@ class _SingnUpState extends State<SingnUp> {
               ),
             ),
           );
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => Home()),
-          );
+         // après un sign up réussi :
+Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(
+    builder: (_) => Home(
+      userName: namecontroller.text.trim(),
+      userEmail: mailcontroler.text.trim(),
+    ),
+  ),
+);
         });
       } on FirebaseAuthException catch (e) {
         if (e.code == "weak-password") {
