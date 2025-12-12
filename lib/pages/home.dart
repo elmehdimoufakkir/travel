@@ -259,7 +259,7 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                     const SizedBox(height: 20.0),
-                    Image.asset('images/tajmahal.jpg'),
+                    Image.asset('images/kk.webp'),
                     const SizedBox(height: 5.0),
 
                     // location

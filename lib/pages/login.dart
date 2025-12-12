@@ -20,7 +20,7 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController passwordcontroller = TextEditingController();
   final TextEditingController mailcontroller = TextEditingController();
 
-  // messages d’erreur pour les champs
+  // messages d’erreur pour les champs le variable peut avoir null comme valeur 
   String? emailError;
   String? passwordError;
 
