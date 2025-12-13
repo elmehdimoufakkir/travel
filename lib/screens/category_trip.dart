@@ -18,7 +18,6 @@ class _CategoryTripState extends State<CategoryTrip> {
   late List<Trip> displayTrips;
   @override
   void initState() {
-    // 🔥 très important
     super.initState();
   }
 

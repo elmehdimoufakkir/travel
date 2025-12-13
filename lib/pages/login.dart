@@ -61,8 +61,8 @@ class _LoginPageState extends State<LoginPage> {
         context,
         MaterialPageRoute(
           builder: (_) => Home(
-            userName: myname,                 // 👈 Nom récupéré
-            userEmail: email,                 // 👈 Email saisi
+            userName: myname,                 // Nom récupéré
+            userEmail: email,                 //  Email saisi
             // userImage: myimage,            // (optionnel si tu l’utilises dans Home)
           ),
         ),
@@ -96,7 +96,7 @@ class _LoginPageState extends State<LoginPage> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset('images/login.png', fit: BoxFit.cover),
+            child: Image.asset('images/llogin.png', fit: BoxFit.cover),
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 320),

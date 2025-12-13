@@ -36,9 +36,7 @@ class _SingnUpState extends State<SingnUp> {
         await SharedPreferenceHelper().saveUserDisplayName(namecontroller.text);
         await SharedPreferenceHelper().saveUserEmail(mailcontroler.text);
         await SharedPreferenceHelper().saveUserId(id);
-        await SharedPreferenceHelper().saveUserImage(
-          "https://firebasestorage.googleapis.com/v0/b/barberapp-ebcc1.appspot.com/o/profile_image.png?alt=media",
-        );
+        
         await SharedPreferenceHelper().saveUserPassword(password);
 
         

@@ -51,7 +51,7 @@ class AppDrawer extends StatelessWidget {
 
           // ----------- NAVIGATION ITEMS -----------
           _buildItem(
-            "RA7Allat",
+            "Trips",
             Icons.card_travel,
             () {
               Navigator.of(context).pop();

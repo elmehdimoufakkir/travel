@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:travel/data.dart';
+import 'package:travel/pages/services/data.dart';
 import 'package:travel/models/trip.dart';
 
-/// ---------- Gestion simple des favoris (trip.id) ----------
+
+
+/// ---------- Gestion simple des favoris ----------
 final Set<String> favoriteTripIds = {};
 
 bool isFavorite(Trip trip) => favoriteTripIds.contains(trip.id);
@@ -28,9 +30,10 @@ class TripDetailes extends StatefulWidget {
 class _TripDetailesState extends State<TripDetailes> {
   @override
   Widget build(BuildContext context) {
-    // on récupère l'id passé dans Navigator.pushNamed(...)
+    // 🔹 récupération de l'id
     final tripId = ModalRoute.of(context)!.settings.arguments as String;
 
+    // 🔹 récupération du trip
     final Trip selectedTrip =
         Trips_data.firstWhere((trip) => trip.id == tripId);
 
@@ -38,6 +41,8 @@ class _TripDetailesState extends State<TripDetailes> {
       appBar: AppBar(
         title: Text(selectedTrip.title),
       ),
+
+      // ================= BODY =================
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +67,9 @@ class _TripDetailesState extends State<TripDetailes> {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
+
             const SizedBox(height: 8),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
               child: Container(
@@ -100,6 +107,7 @@ class _TripDetailesState extends State<TripDetailes> {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
+
             const SizedBox(height: 8),
 
             Padding(
@@ -110,8 +118,7 @@ class _TripDetailesState extends State<TripDetailes> {
                 itemCount: selectedTrip.program.length,
                 itemBuilder: (ctx, index) => Card(
                   elevation: 3,
-                  margin:
-                      const EdgeInsets.symmetric(vertical: 6.0),
+                  margin: const EdgeInsets.symmetric(vertical: 6.0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18),
                   ),
@@ -119,7 +126,7 @@ class _TripDetailesState extends State<TripDetailes> {
                     leading: CircleAvatar(
                       backgroundColor: Colors.purple.shade100,
                       child: Text(
-                        'Day${index + 1}',
+                        'Day ${index + 1}',
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.purple,
@@ -128,43 +135,32 @@ class _TripDetailesState extends State<TripDetailes> {
                       ),
                     ),
                     title: Text(selectedTrip.program[index]),
-
-                    // ⭐ Bouton favoris (remplace l’ancienne poubelle)
-                    trailing: IconButton(
-                      icon: Icon(
-                        isFavorite(selectedTrip)
-                            ? Icons.star
-                            : Icons.star_border,
-                        color: isFavorite(selectedTrip)
-                            ? Colors.amber
-                            : Colors.grey,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          toggleFavorite(selectedTrip);
-                        });
-
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              isFavorite(selectedTrip)
-                                  ? 'Added to favorites ⭐'
-                                  : 'Removed from favorites',
-                            ),
-                            duration: const Duration(seconds: 1),
-                          ),
-                        );
-                      },
-                    ),
                   ),
                 ),
               ),
             ),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 80), // espace pour le bouton flottant
           ],
         ),
       ),
+
+      // ================= ⭐ FAVORITE BUTTON (BOTTOM RIGHT) =================
+      floatingActionButton: FloatingActionButton(
+  backgroundColor: Colors.purple,
+  child: Icon(
+    isFavorite(selectedTrip) ? Icons.star : Icons.star_border,
+    color: Colors.white,
+    size: 30,
+  ),
+  onPressed: () {
+    setState(() {
+      toggleFavorite(selectedTrip);
+    });
+  },
+),
+
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
     );
   }
 }

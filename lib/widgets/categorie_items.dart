@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:travel/screens/categories_screens.dart';
 import 'package:travel/screens/category_trip.dart';
 
+// le design de chaque item de categorie
 class CategorieItems extends StatelessWidget {
   final String id;
   final String title;

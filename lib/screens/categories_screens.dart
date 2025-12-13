@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../data.dart';
+import '../pages/services/data.dart';
 import '../widgets/categorie_items.dart';
 
 class CategoriesScreens extends StatelessWidget {
@@ -19,9 +19,9 @@ class CategoriesScreens extends StatelessWidget {
         ),
         children: Categories_data.map(
           (catData) => CategorieItems(
-            catData.idd,        // 🔥 1er param = id
-            catData.title,     // 🔥 2e param = title
-            catData.imagess,   // 🔥 3e param = image
+            catData.idd,        //  1er param = id
+            catData.title,     //  2e param = title
+            catData.imagess,   //  3e param = image
           ),
         ).toList(),
       ),

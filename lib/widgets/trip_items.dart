@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:supabase/supabase.dart';
+
 import 'package:travel/models/trip.dart';
 import 'package:travel/screens/trip_detailes.dart';
 
@@ -55,6 +55,7 @@ class TripItems extends StatelessWidget {
 
       case Triptype.Activities:
         return "Activities";
+        
         break;
 
       case Triptype.Therapy:

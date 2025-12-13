@@ -12,9 +12,7 @@ class Trip {
   final int duration;
   final Season season;
   final Triptype triptype;
-  final bool isInSummer;
-  final bool isInWinter;
-  final bool isForFamiliers;
+
 
    const Trip({
     required this.id,
@@ -26,9 +24,7 @@ class Trip {
     required this.duration,
     required this.season,
     required this.triptype,
-    required this.isInSummer,
-    required this.isInWinter,
-    required this.isForFamiliers,
+    
   });
   
 }

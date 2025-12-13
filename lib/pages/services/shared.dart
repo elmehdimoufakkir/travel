@@ -1,16 +1,15 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferenceHelper {
-  // 🔑 Clés pour SharedPreferences
+  //  Clés pour SharedPreferences
   static const String userIdKey    = "USERIDKEY";
   static const String userNameKey  = "USERNAMEKEY";
   static const String userEmailKey = "USEREMAILKEY";
-  static const String userImageKey = "USERIMAGEKEY";
   static const String userPasswordKey = "USERPASSWORDKEY";
 
 
   // ------------------ SAVE ------------------
-    // ⚠️ Stocker les mots de passe en clair est DANGEREUX
+  
   Future<bool> saveUserPassword(String getUserPassword) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.setString(userPasswordKey, getUserPassword);
@@ -29,11 +28,6 @@ class SharedPreferenceHelper {
   Future<bool> saveUserEmail(String getUserEmail) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.setString(userEmailKey, getUserEmail);
-  }
-
-  Future<bool> saveUserImage(String getUserImage) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.setString(userImageKey, getUserImage);
   }
 
   // ------------------ GET ------------------
@@ -57,8 +51,5 @@ class SharedPreferenceHelper {
     return prefs.getString(userEmailKey);
   }
 
-  Future<String?> getUserImage() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    return prefs.getString(userImageKey);
-  }
+  
 }

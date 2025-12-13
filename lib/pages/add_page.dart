@@ -57,7 +57,7 @@ class _AddPageState extends State<AddPage> {
       "caption": captioncontroller.text.trim(),
     };
 
-    Navigator.pop(context, postData); // 🔙 on renvoie les données à Home
+    Navigator.pop(context, postData); //  on renvoie les données à Home
   }
 
   @override
@@ -92,7 +92,7 @@ class _AddPageState extends State<AddPage> {
                           child: Container(
                             padding: const EdgeInsets.all(5.0),
                             decoration: BoxDecoration(
-                              color: Colors.blue,
+                              color: const Color.fromARGB(255, 212, 158, 237),
                               borderRadius: BorderRadius.circular(30.0),
                             ),
                             child: const Icon(
@@ -108,7 +108,7 @@ class _AddPageState extends State<AddPage> {
                       const Text(
                         ' Add post ',
                         style: TextStyle(
-                          color: Colors.blue,
+                          color: const Color.fromARGB(255, 212, 158, 237),
                           fontSize: 28.0,
                           fontWeight: FontWeight.bold,
                         ),
@@ -261,7 +261,7 @@ class _AddPageState extends State<AddPage> {
                           width: MediaQuery.of(context).size.width / 2,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
+                              backgroundColor:const Color.fromARGB(255, 212, 158, 237),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
